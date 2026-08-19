@@ -3,12 +3,14 @@ import { AuthContext } from '../../context/AuthContext';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
+import { Eye, EyeOff } from 'lucide-react';
 
 const EmployeeLogin = () => {
   const { setUserData } = useContext(AuthContext);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const navigate = useNavigate();
 
@@ -76,13 +78,23 @@ const EmployeeLogin = () => {
             placeholder="Enter your email"
             className="w-full px-5 py-3 border border-emerald-400 rounded-full bg-white text-gray-800 text-sm"
           />
-          <input
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            type="password"
-            placeholder="Enter password"
-            className="w-full px-5 py-3 border border-emerald-400 rounded-full bg-white text-gray-800 text-sm"
-          />
+          <div className="relative w-full">
+            <input
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              type={showPassword ? 'text' : 'password'}
+              placeholder="Enter password"
+              className="w-full px-5 py-3 pr-12 border border-emerald-400 rounded-full bg-white text-gray-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-emerald-600 focus:outline-none transition-colors duration-200 cursor-pointer"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+            </button>
+          </div>
           <button
             type="submit"
             className="w-full py-3 bg-emerald-600 text-white rounded-full hover:bg-emerald-700"

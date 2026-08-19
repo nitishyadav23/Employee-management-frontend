@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
-import { Plus, Edit2, Trash2, ArrowLeft } from "lucide-react";
+import { Plus, Edit2, Trash2, ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const EmployeesPage = () => {
@@ -14,6 +14,7 @@ const EmployeesPage = () => {
     email: "",
     password: "",
   });
+  const [showPassword, setShowPassword] = useState(false);
   const [employees, setEmployees] = useState([]);
   const [editId, setEditId] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
@@ -139,15 +140,25 @@ const EmployeesPage = () => {
                 className="w-full border border-slate-600 focus:ring-2 focus:ring-emerald-500 px-4 py-2 rounded-lg text-white bg-slate-800"
                 required
               />
-              <input
-                type="password"
-                name="password"
-                placeholder={editId ? "Enter new password" : "Password"}
-                value={formData.password}
-                onChange={handleChange}
-                className="w-full border border-slate-600 focus:ring-2 focus:ring-emerald-500 px-4 py-2 rounded-lg text-white bg-slate-800"
-                required={!editId}
-              />
+              <div className="relative w-full">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  placeholder={editId ? "Enter new password" : "Password"}
+                  value={formData.password}
+                  onChange={handleChange}
+                  className="w-full border border-slate-600 focus:ring-2 focus:ring-emerald-500 px-4 py-2 pr-12 rounded-lg text-white bg-slate-800 transition-all"
+                  required={!editId}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-emerald-400 focus:outline-none transition-colors duration-200 cursor-pointer"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
+              </div>
               <button
                 type="submit"
                 className="w-full bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white py-2 rounded-lg transition font-semibold shadow-md hover:shadow-lg"
@@ -225,4 +236,3 @@ const EmployeesPage = () => {
 };
 
 export default EmployeesPage;
-
